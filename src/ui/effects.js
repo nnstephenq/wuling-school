@@ -108,7 +108,7 @@ WL.effects = {
     const dark = el("div", "fullscreen");
     dark.style.animation = "none";
     WL.overlay.layer().appendChild(dark);
-    WL.effects.scareSound(true);
+    WL.audio.play("slam");
     stage.classList.add("shake");
     await wait(500);
     stage.classList.remove("shake");
@@ -117,15 +117,14 @@ WL.effects = {
   },
 
   // 用程序合成的惊吓音效（不需要音效文件）。onlyBoom: 只要低沉的一声
-  // （下面的 scareSound 第一行会读这个参数）
   scareSound(onlyBoom) {
     try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      const ctx = WL.effects._ctx || (WL.effects._ctx = new AC());
+      const ctx = WL.audio.ctx;
+      if (!ctx) return;
       const t = ctx.currentTime;
       const out = ctx.createGain();
       out.gain.value = 0.5;
-      out.connect(ctx.destination);
+      out.connect(WL.audio.master);
       // 低沉的“咚”
       const boom = ctx.createOscillator(), bg = ctx.createGain();
       boom.frequency.setValueAtTime(110, t);
@@ -156,6 +155,79 @@ WL.effects = {
       n.connect(ng).connect(out);
       n.start(t);
     } catch (e) { /* 浏览器不支持声音，就只有画面 */ }
+  },
+
+  // 惊吓之后：画面边缘变暗、跟着心跳一起收缩，持续几秒（不挡住玩家操作）
+  heartbeat() {
+    const { el } = WL.util;
+    const v = el("div", "heartbeat-vignette");
+    document.getElementById("stage").appendChild(v);
+    WL.audio.play("heartbeat", 0.9);
+    setTimeout(() => v.remove(), 5200);
+  },
+
+  // 突然出现：手电筒熄灭 → 黑暗中的脚步声 → 灯亮，人已经在画面里
+  // a = { image, rect, flag, sound }。人物图会一直留在场景里，直到剧情 unset 这个旗标
+  async jumpscare(a) {
+    const { el, wait } = WL.util;
+    const stage = document.getElementById("stage");
+    const dark = el("div", "blackout");
+    WL.overlay.layer().appendChild(dark);
+    WL.audio.play("click");
+    await wait(900);
+    WL.audio.play(a.sound || "footsteps");
+    await wait(a.sound === "none" ? 400 : 3300);
+    WL.state.set(a.flag);
+    WL.sceneView.render(WL.state.data.scene);
+    WL.audio.play("click");
+    dark.remove();
+    const flash = el("div", "scare-flash");
+    flash.style.animation = "flash 0.35s forwards";
+    stage.appendChild(flash);
+    WL.effects.scareSound();
+    stage.classList.add("shake");
+    await wait(500);
+    stage.classList.remove("shake");
+    flash.remove();
+    WL.effects.heartbeat();
+    await wait(900);
+  },
+
+  // 镜子（相框玻璃）里的倒影：身后站着一个小孩
+  reflection(bg) {
+    return WL.overlay.open(close => {
+      const { el, imgEl, wait } = WL.util;
+      const fs = el("div", "fullscreen reflection");
+      if (bg) fs.appendChild(imgEl(bg, "reflection-bg"));
+      const glass = el("div", "reflection-glass");
+      fs.appendChild(glass);
+      const kid = el("div", "reflection-kid");
+      kid.appendChild(imgEl("characters/lang_silhouette.png"));
+      fs.appendChild(kid);
+      const flash = el("div", "scare-flash");
+      fs.appendChild(flash);
+      (async () => {
+        await wait(1800);                       // 先安静地看着玻璃
+        fs.classList.add("hit");
+        WL.effects.scareSound();
+        document.getElementById("stage").classList.add("shake");
+        await wait(450);
+        document.getElementById("stage").classList.remove("shake");
+        await wait(500);
+        close();
+        WL.effects.heartbeat();
+      })();
+      return fs;
+    });
+  },
+
+  // 画面暗一下（蜡烛同时晃动、灯闪）
+  async flicker() {
+    const { el, wait } = WL.util;
+    const d = el("div", "flicker-dark");
+    document.getElementById("scene-layer").appendChild(d);
+    await wait(900);
+    d.remove();
   },
 
   // 结局画面。回传：玩家按了哪个按钮

@@ -23,7 +23,9 @@ window.GAME_ITEMS = {
     name: "宿舍楼的照片",
     image: "items/package_photo.jpg",
     desc: "是学校的宿舍楼……照片是最近拍的。二楼的窗边，那是什么？",
-    ghost: { x: 51, y: 39, w: 4, h: 10 }
+    ghost: { x: 51, y: 39, w: 4, h: 10 },
+    // 设定了 photo_closer 旗标以后，人影换成这个位置（更大、更靠近窗户）
+    ghostLater: { flag: "photo_closer", x: 50, y: 37, w: 5.5, h: 13, opacity: 0.55 }
   },
   key: {
     name: "旧钥匙",

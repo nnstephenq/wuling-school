@@ -25,9 +25,13 @@ WL.game = {
   async title() {
     this.inGame = false;
     WL.overlay.clear();
+    WL.atmosphere.clear();
+    WL.audio.setAmbience(null);
     document.getElementById("scene-layer").innerHTML = "";
+    document.getElementById("scene-layer").className = "";
     WL.hud.render();
     const choice = await WL.screens.title();
+    WL.audio.init();   // 玩家点过按钮，浏览器才允许出声
     if (choice === "continue" && WL.state.load() && GAME_SCENES[WL.state.data.scene]) {
       this.inGame = true;
       this.lastSeenNotes = { facts: WL.state.data.facts.length, q: Object.keys(WL.state.data.questions) };
@@ -48,6 +52,10 @@ WL.game = {
   // ---------- 执行一段剧情 ----------
   play(list) {
     return this.playFn(() => WL.actions.run(list));
+  },
+
+  redrawScene() {
+    if (this.inGame && WL.state.data.scene) WL.sceneView.render(WL.state.data.scene);
   },
 
   refresh() {
@@ -75,6 +83,7 @@ WL.game = {
   onHotspot(sceneId, h) {
     if (this.busy) return;
     WL.state.set("seen:" + sceneId + ":" + h.id);
+    this.drainBattery(sceneId);
     let acts = h.do;
     if (h.cases) {
       const c = h.cases.find(c => !c.if || WL.cond(c.if));
@@ -83,8 +92,18 @@ WL.game = {
     this.play(acts);
   },
 
+  // 场景写了 battery: "条件" 时，条件成立期间每做一件事，手机电量就少一点（最低 3%，不会真的没电）
+  drainBattery(sceneId) {
+    const s = GAME_SCENES[sceneId];
+    if (!s.battery || !WL.cond(s.battery)) return;
+    const d = WL.state.data;
+    if (d.battery === undefined) d.battery = s.batteryStart || 31;
+    d.battery = Math.max(3, d.battery - 3);
+  },
+
   onExit(x) {
     if (this.busy) return;
+    this.drainBattery(WL.state.data.scene);
     this.play(x.to ? [{ goto: x.to }] : x.do);
   },
 
@@ -185,6 +204,8 @@ WL.game = {
     this.inGame = false;
     WL.hud.render();
     WL.overlay.clear();
+    WL.atmosphere.clear();
+    WL.audio.setAmbience(null);
     const e = Object.assign({}, GAME_ENDINGS[id]);
     if (nextId) e.continueLabel = "继续";
     await WL.effects.ending(e);

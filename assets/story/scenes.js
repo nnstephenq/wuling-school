@@ -73,6 +73,20 @@ window.GAME_SCRIPTS = {
     ] }
   ],
 
+  // 第二章：第一次从教室或宿舍楼走回操场时，身后有脚步声跟着
+  follow_steps: [
+    { if: "!steps_follow", then: [
+      { set: "steps_follow" },
+      "我往操场走。碎石路在脚下沙沙地响。",
+      { sound: "footsteps_far" },
+      "……身后，也有脚步声。",
+      "我停下来。",
+      "脚步声也停了。",
+      "我慢慢回头。身后只有空荡荡的走廊。",
+      "……是回声吧。"
+    ] }
+  ],
+
   // 第四章的开场：何医生追出来
   chapter4: [
     { chapter: ["第四章", "地底"] },
@@ -89,11 +103,14 @@ window.GAME_SCRIPTS = {
 
   // 第四章：找到弟弟后，被马国栋关在地下
   trapped: [
-    "头顶……传来脚步声。",
-    "手电筒的光从洞口照下来，晃了一下。",
-    { ma_guodong: "……你不该下去的。" },
+    "我握着木刻小鸟，在弟弟身边坐了很久。",
+    "……手电筒又闪了一下。",
+    // 惊吓 3：手电筒熄灭，头顶有脚步声；灯亮时，马国栋的脸正从洞口往下看
+    { jumpscare: { image: "characters/ma_dark.png", flag: "ma_hole" } },
+    { ma_dark: "……你不该下去的。" },
     { me: "马国栋？！" },
-    { ma_guodong: "二十年都过去了。就当这下面，什么都没有。" },
+    { ma_dark: "二十年都过去了。就当这下面，什么都没有。" },
+    { unset: "ma_hole" },
     { slam: true },
     "哐——！",
     "铁盖板被盖上了。",
@@ -143,7 +160,7 @@ window.GAME_SCRIPTS = {
           ], prompt: "短信写什么？" }
         ] },
         { label: "先收起来", do: [] }
-      ], prompt: "要联系谁？" }
+      ], prompt: "要联系谁？（手机电量 {battery}%）" }
     ] }
   ],
 
@@ -173,6 +190,8 @@ window.GAME_SCENES = {
   package: {
     name: "序章　包裹",
     noMap: true,
+    ambience: "room",
+    dust: true,
     firstEnter: [
       "快递单上，寄件地址只写着“雾岭村”，没有寄件人的名字。",
       "盒子里有四样东西。"
@@ -194,6 +213,13 @@ window.GAME_SCENES = {
       ] },
       { id: "photo", label: "照片", rect: [28, 30, 19, 33.8], cases: [
         { if: "!seen_photo", do: [{ give: "photo" }, { set: "seen_photo" }, { run: "prologue_check" }] },
+        // 第二次看：人影好像离窗户更近了
+        { if: "!photo_closer", do: [
+          { set: "photo_closer" },
+          { show: "photo" },
+          "……窗边那个影子，是不是比刚才更靠近窗户了？",
+          "一定是我记错了。"
+        ] },
         { do: [{ show: "photo" }] }
       ] },
       { id: "key", label: "旧钥匙", rect: [50, 30, 19, 33.8], cases: [
@@ -216,6 +242,8 @@ window.GAME_SCENES = {
   village: {
     name: "村口与小卖部",
     bg: "scenes/village_entrance.jpg",
+    ambience: "wind",
+    fog: 0.6,
     firstEnter: [
       "二十年后，我回到了雾岭村。",
       "村口的水泥路很新，路两边盖起了楼房，可大多关着窗。",
@@ -303,6 +331,9 @@ window.GAME_SCENES = {
   home: {
     name: "老房子",
     bg: "scenes/old_home.jpg",
+    ambience: "room",
+    dust: true,
+    noises: ["creak", "creak", "knock"],
     firstEnter: ["门一推就开了。二十年，屋里的一切都停在我们离开的那天。"],
     hotspots: [
       { id: "box", label: "旧木柜里的纸箱", rect: [3, 58, 15, 18], cases: [
@@ -326,11 +357,28 @@ window.GAME_SCENES = {
         ] },
         { do: ["日记停在我十岁生日那天。"] }
       ] },
-      { id: "frame", label: "墙上的相框", rect: [62, 28, 12, 15], do: [
-        "相框玻璃上积了厚厚的灰。我用袖子擦干净。",
-        { image: "items/siblings_photo.jpg", caption: "我和弟弟。他胸前别着校徽，和包裹里的那一枚一样。" }
+      { id: "frame", label: "墙上的相框", rect: [62, 28, 12, 15], cases: [
+        // 惊吓 1：擦干净的玻璃里，映出身后站着一个小孩
+        { if: "!frame_scare", do: [
+          "相框玻璃上积了厚厚的灰。我用袖子慢慢擦干净。",
+          "玻璃里映出了我的脸，还有我身后的房间……",
+          { reflection: "scenes/old_home.jpg" },
+          { set: "frame_scare" },
+          "我猛地回头。",
+          "身后什么都没有。只有那张盖着防尘布的床。",
+          "……是灰尘和光线。一定是。",
+          { image: "items/siblings_photo.jpg", caption: "我和弟弟。他胸前别着校徽，和包裹里的那一枚一样。" }
+        ] },
+        { do: [{ image: "items/siblings_photo.jpg", caption: "我和弟弟。他胸前别着校徽，和包裹里的那一枚一样。" }] }
       ] },
-      { id: "bed", label: "旧木床", rect: [62, 78, 36, 22], do: ["防尘布下面，是我和弟弟小时候睡的床。"] },
+      { id: "bed", label: "旧木床", rect: [62, 78, 36, 22], cases: [
+        { if: "frame_scare", do: [
+          "防尘布上，有一个小小的凹痕。",
+          "像有人刚刚在床边坐过。",
+          "……是老鼠吧。"
+        ] },
+        { do: ["防尘布下面，是我和弟弟小时候睡的床。"] }
+      ] },
       { id: "window", label: "窗户", rect: [37, 15, 22, 46], do: ["窗外的竹子，长得比房子还高了。"] }
     ]
   },
@@ -338,6 +386,8 @@ window.GAME_SCENES = {
   hall: {
     name: "祠堂",
     bg: "scenes/ancestral_hall.jpg",
+    ambience: "hall",
+    noises: ["creak"],
     firstEnter: ["祠堂几年前翻新过，白墙、瓷砖、日光灯。只有供桌和牌位架还是老的。", "老周的灵堂就设在这里。"],
     overlays: [{ image: "characters/zhou_portrait.png", rect: [50.3, 39.6, 8.5, 22], style: "portrait" }],
     hotspots: [
@@ -353,6 +403,9 @@ window.GAME_SCENES = {
           "他的笑容僵了一下。",
           { ma_guodong: "都过去二十年了，别再折腾了。" },
           { ma_guodong: "老周人好，就是晚年糊涂。他说的话，别当真。" },
+          { sound: "whoosh" }, { flicker: true },
+          "供桌上的蜡烛，同时晃了一下。",
+          "马国栋回头看了一眼遗像，没再说话。",
           { set: "met_ma" }
         ] },
         { do: ["遗像前的香，快烧完了。"] }
@@ -405,6 +458,9 @@ window.GAME_SCENES = {
   playground: {
     name: "学校操场",
     bg: "scenes/playground.jpg",
+    ambience: "wind",
+    fog: 0.5,
+    noises: ["creak"],
     firstEnter: [
       "学校外面围了一圈施工围挡，大门锁着。",
       "我沿着后山的小路绕到学校后面，找到了围挡上的一个破口。",
@@ -421,6 +477,7 @@ window.GAME_SCENES = {
       ] },
       { id: "window", label: "宿舍楼二楼的窗", rect: [44, 35, 8, 14], cases: [
         { if: "!ghost_window", do: [
+          { sound: "creak" },
           { ghost: { rect: [45.5, 33, 4.5, 13] }, flag: "ghost_window" },
           "……！",
           "窗边站着一个小小的人影。",
@@ -446,15 +503,31 @@ window.GAME_SCENES = {
   classroom: {
     name: "教室",
     bg: "scenes/classroom.jpg",
+    ambience: "room",
+    dust: true,
+    noises: ["creak", "knock"],
     props: [
       { type: "paper", rect: [16.5, 31, 6, 12] },
-      { type: "lock", rect: [51.6, 67.5, 1.4, 2.4] }
+      { type: "lock", rect: [51.6, 67.5, 1.4, 2.4] },
+      { type: "chalk", rect: [44, 42, 14, 12], text: "姐　姐", if: "board_word" }
     ],
     hotspots: [
-      { id: "blackboard", label: "黑板", rect: [35, 40, 38, 20], do: [
-        "黑板上的粉笔字几乎都擦掉了。",
-        "右下角还留着一行日期：“11月23日　星期四”。",
-        "火灾的第二天。"
+      { id: "blackboard", label: "黑板", rect: [35, 40, 38, 20], cases: [
+        // 拿到周记后，黑板的灰里隐约多了两个字
+        { if: "item:journal !board_word", do: [
+          "我转过身。窗外的光斜斜地照在黑板上。",
+          { set: "board_word" }, { sound: "creak" }, { heartbeat: true },
+          "黑板中间的灰里，隐约有两个字。",
+          "“姐姐”。",
+          "……刚才明明没有的。",
+          "也许是光线换了角度，才照出二十年前没擦干净的粉笔印。"
+        ] },
+        { if: "board_word", do: ["黑板上，“姐姐”两个字淡得快要看不见了。"] },
+        { do: [
+          "黑板上的粉笔字几乎都擦掉了。",
+          "右下角还留着一行日期：“11月23日　星期四”。",
+          "火灾的第二天。"
+        ] }
       ] },
       { id: "lectern", label: "讲台", rect: [44, 62, 16, 16], cases: [
         { if: "!item:journal", do: [
@@ -464,7 +537,9 @@ window.GAME_SCENES = {
             ok: [
               "咔哒一声，锁开了。",
               "抽屉里是一叠周记本，最上面一本写着“小芳”。",
-              { give: "journal" }, { fact: "journal" }
+              { give: "journal" }, { fact: "journal" },
+              { sound: "creak" },
+              "身后……好像有粉笔划过黑板的声音。"
             ],
             fail: ["锁没有开。"] }
         ] },
@@ -492,12 +567,15 @@ window.GAME_SCENES = {
         { do: ["风穿过破窗，呜呜地响。"] }
       ] }
     ],
-    exits: [{ label: "回操场", to: "playground" }]
+    exits: [{ label: "回操场", do: [{ run: "follow_steps" }, { goto: "playground" }] }]
   },
 
   duty_room: {
     name: "宿舍楼·值班室",
     bg: "scenes/duty_room.jpg",
+    ambience: "room",
+    dust: true,
+    noises: ["creak", "drip"],
     props: [
       { type: "keybox", rect: [17, 27, 20, 24] },
       { type: "bricks", rect: [46, 80, 20, 12] }
@@ -530,15 +608,31 @@ window.GAME_SCENES = {
         ] },
         { do: ["楼梯塌了，上不去。"] }
       ] },
-      { id: "window", label: "破窗", rect: [76, 14, 24, 56], do: ["窗上的铁栏杆被烧得发黑。"] }
+      { id: "window", label: "破窗", rect: [76, 14, 24, 56], do: ["窗上的铁栏杆被烧得发黑。"] },
+      { id: "phone", label: "桌上的旧电话", rect: [29, 65, 10, 10], cases: [
+        { if: "!phone_breath", do: [
+          "桌上有一台烧黑的旧电话，听筒没有挂好。",
+          "电话线早就断了。可我还是忍不住把听筒凑到耳边。",
+          { sound: "static" },
+          "……沙……沙……",
+          "一下，一下。像有人在另一头，很轻很轻地呼吸。",
+          "我把听筒扔回桌上。",
+          "……是风吹过断掉的电话线。",
+          { set: "phone_breath" }
+        ] },
+        { do: ["我不想再碰那个听筒了。"] }
+      ] }
     ],
-    exits: [{ label: "回操场", to: "playground" }]
+    exits: [{ label: "回操场", do: [{ run: "follow_steps" }, { goto: "playground" }] }]
   },
 
   // ============ 第三章 ============
   ward: {
     name: "村卫生院·病房",
     bg: "scenes/clinic_ward.jpg",
+    ambience: "hall",
+    lights: "flicker",
+    noises: ["drip", "creak"],
     firstEnter: ["卫生院很冷清。镇上盖了新医院以后，只剩几个走不动的老人还会来这里看病。"],
     hotspots: [
       { id: "chart", label: "墙上的旧名单", rect: [21, 19, 9, 22], do: [
@@ -599,6 +693,9 @@ window.GAME_SCENES = {
   office: {
     name: "院长室（原校长室）",
     bg: "scenes/principal_office.jpg",
+    ambience: "room",
+    dust: true,
+    noises: ["creak"],
     hotspots: [
       { id: "cabinet", label: "旧文件柜", rect: [66, 25, 18, 46], cases: [
         { if: "!item:report", do: [
@@ -612,8 +709,16 @@ window.GAME_SCENES = {
       { id: "desk", label: "办公桌", rect: [42, 70, 18, 10], do: [
         "桌上摊着何医生的病历本。最上面一页写着：周德福。"
       ] },
-      { id: "photo", label: "墙上的旧合影", rect: [42, 20, 16, 23], do: [
-        "一张褪色的合影，是当年学校的老师们。照片里的脸，都已经看不清了。"
+      { id: "photo", label: "墙上的旧合影", rect: [42, 20, 16, 23], cases: [
+        { if: "!photo_scratched", do: [
+          "一张褪色的合影，是当年学校的老师们。",
+          "我凑近了看。",
+          "后排有一个人的脸，被人用指甲一下一下地刮掉了，只剩下一块白。",
+          "……那个位置。照片下面的名字写着：马国栋。",
+          "是谁刮的？老周？还是……",
+          { set: "photo_scratched" }
+        ] },
+        { do: ["合影里，马国栋的脸被刮掉了，只剩下一块白。"] }
       ] }
     ],
     exits: [{ label: "回病房", to: "ward" }]
@@ -624,8 +729,25 @@ window.GAME_SCENES = {
     name: "学校操场（夜）",
     bg: "scenes/playground.jpg",
     night: true,
+    ambience: "night",
+    fog: 0.4,
+    noises: ["creak", "footsteps_far"],
     firstEnter: ["夜里的学校，比白天更安静。手电筒的光只照得到眼前一小片。"],
+    props: [
+      // 远处有人拿着手电筒看着你（其实是马国栋在跟踪）
+      { type: "farlight", rect: [92.5, 58, 2.2, 3.9], if: "!farlight_seen" }
+    ],
     hotspots: [
+      { id: "farlight", label: "远处的光", rect: [90, 54, 7, 12], if: "!farlight_seen", do: [
+        "后山小路那边，有一点光。",
+        "是手电筒。有人站在那里，一动不动。",
+        "我把手电筒照过去——",
+        { set: "farlight_seen" },
+        { sound: "click" },
+        "那束光一下子灭了。",
+        "什么都看不见了。只有风吹过草的声音。",
+        { heartbeat: true }
+      ] },
       { id: "bell", label: "铜钟", rect: [7, 30, 20, 32], cases: [
         { if: "!item:chest_key", do: [
           "我用手电筒照进铜钟里面。",
@@ -637,6 +759,7 @@ window.GAME_SCENES = {
       { id: "window", label: "宿舍楼二楼的窗", rect: [44, 35, 8, 14], cases: [
         { if: "!ghost_bell", do: [
           "我抬头看二楼的那扇窗。",
+          { sound: "bell" },
           "……当。",
           "身后的铜钟，自己响了一下。",
           "我看了一眼手机：23:10。",
@@ -652,12 +775,21 @@ window.GAME_SCENES = {
   hall_night: {
     name: "祠堂（夜）",
     bg: "scenes/ancestral_hall_night.jpg",
+    ambience: "hall",
+    noises: ["creak", "knock"],
     firstEnter: ["夜深了。守灵的人大多回去了，只剩几位老人靠在凳子上打瞌睡。"],
     overlays: [{ image: "characters/zhou_portrait.png", rect: [50.3, 39.6, 8.5, 22], style: "portrait" }],
+    props: [{ type: "dim", rect: [0, 0, 100, 100], if: "hall_dark" }],
     hotspots: [
       { id: "chest", label: "老周的木箱", rect: [76, 73, 14, 22], cases: [
         { if: "item:chest_key !item:zhou_1123", do: [
           "我用铜钟里的小钥匙，打开了老周的木箱。",
+          { sound: "whoosh" }, { flicker: true },
+          "箱盖掀开的一瞬间，一阵风从门口灌进来。",
+          "供桌上的蜡烛，一起灭了。",
+          { set: "hall_dark" }, { heartbeat: true },
+          "……只是门被风吹开了。",
+          "我打开手机的光，往箱子里照。",
           "箱子里是几件旧衣服，和一本翻得起毛的日记。",
           { give: "zhou_1123" }, { give: "zhou_1203" },
           { fact: "zhou_diary" }, { solve: "q_tonight" }, { ask: "q_down" }
@@ -677,7 +809,17 @@ window.GAME_SCENES = {
         { if: "item:zhou_1123", do: ["遗像里的老周看着我。", "老周伯伯，你想说的，二十年都没说出口。"] },
         { do: ["遗像里的老周看着我。"] }
       ] },
-      { id: "villagers", label: "打瞌睡的老人", rect: [0, 64, 15, 36], do: ["老人靠在凳子上睡着了。"] }
+      { id: "villagers", label: "打瞌睡的老人", rect: [0, 64, 15, 36], cases: [
+        { if: "hall_dark !sleep_talk", do: [
+          "黑暗里，打瞌睡的老人忽然开口了。",
+          { villagers: "……老周……别敲了……" },
+          { villagers: "……孩子还在下面……别再敲了……" },
+          "我屏住呼吸。",
+          "老人咂了咂嘴，又打起了呼噜。是在说梦话。",
+          { set: "sleep_talk" }
+        ] },
+        { do: ["老人靠在凳子上睡着了。"] }
+      ] }
     ]
   },
 
@@ -685,10 +827,15 @@ window.GAME_SCENES = {
     name: "值班室（夜）",
     bg: "scenes/duty_room.jpg",
     night: true,
+    ambience: "night",
+    dust: true,
+    noises: ["creak", "drip", "footsteps_far"],
     props: [
       { type: "keybox", rect: [17, 27, 20, 24] },
       { type: "bricks", rect: [46, 80, 20, 12] }
     ],
+    // 马国栋突然出现时，站在烧焦的门口
+    overlays: [{ image: "characters/ma_dark.png", rect: [44.5, 19, 23, 54.5], style: "dark", if: "ma_here" }],
     hotspots: [
       { id: "steps", label: "地上的脚印", rect: [52, 64, 10, 14], cases: [
         { if: "!ghost_steps", do: [
@@ -702,25 +849,26 @@ window.GAME_SCENES = {
       { id: "floor", label: "新砖", rect: [44, 78, 24, 18], cases: [
         { if: "!ma_met", do: [
           "我蹲下来，用手电筒照着新砖的缝。",
-          "……",
-          "身后，有脚步声。",
-          { scare: "ma_guodong" },
-          { ma_guodong: "林家闺女，这么晚了，你在这里干什么？" },
-          { ma_guodong: "这楼随时会塌，危险。" },
+          "……手电筒闪了一下。",
+          // 惊吓 2：手电筒熄灭，黑暗里脚步声越来越近，灯亮时马国栋就站在门口
+          { jumpscare: { image: "characters/ma_dark.png", flag: "ma_here" } },
+          { ma_dark: "林家闺女，这么晚了，你在这里干什么？" },
+          { ma_dark: "这楼随时会塌，危险。" },
           "我没有动。",
-          { ma_guodong: "……老周跟你说了什么？他老糊涂了！二十年前的事，谁说得清？" },
+          { ma_dark: "……老周跟你说了什么？他老糊涂了！二十年前的事，谁说得清？" },
           "他的声音软了下来。",
-          { ma_guodong: "晴晴，算叔求你。你弟弟的事，我也难受了二十年。" },
-          { ma_guodong: "这里马上要推平了。你回城里去，好好过日子。" },
+          { ma_dark: "晴晴，算叔求你。你弟弟的事，我也难受了二十年。" },
+          { ma_dark: "这里马上要推平了。你回城里去，好好过日子。" },
           "他从口袋里掏出一个厚厚的信封。",
-          { ma_guodong: "这些钱你拿着，就当是叔的一点心意。" },
+          { ma_dark: "这些钱你拿着，就当是叔的一点心意。" },
           { choice: [
             { label: "收下钱，离开", do: ["我接过了那个信封。", { ending: "silence" }] },
             { label: "拒绝", do: [
               "我把信封推了回去。",
               { me: "我弟弟在下面，对不对？" },
               "马国栋的脸，在手电筒的光里一下子白了。",
-              { ma_guodong: "你……你会后悔的。" },
+              { ma_dark: "你……你会后悔的。" },
+              { unset: "ma_here" }, { sound: "footsteps_far" },
               "他转身走了，脚步声消失在黑暗里。",
               { set: "ma_met" }
             ] }
@@ -758,6 +906,14 @@ window.GAME_SCENES = {
     bg: "scenes/basement.jpg",
     night: true,
     noMap: true,
+    ambience: "drip",
+    dust: true,
+    noises: ["drip", "knock", "creak"],
+    // 被关住的时候，右上角显示手机电量，每做一件事就少一点
+    battery: "trapped !rescued",
+    batteryStart: 31,
+    // 马国栋从洞口往下看
+    overlays: [{ image: "characters/ma_dark.png", rect: [24.5, 0, 13, 30.8], style: "dark", if: "ma_hole" }],
     firstEnter: [
       "楼梯尽头是一扇生锈的铁门。",
       "我拿出老周寄来的钥匙，插进锁孔。",
@@ -786,10 +942,19 @@ window.GAME_SCENES = {
         { do: [{ show: "bird" }] }
       ] },
       { id: "door", label: "铁门", rect: [45, 20, 22, 64], cases: [
-        { if: "trapped !rescued", do: [
+        { if: "trapped !rescued !knock_heard", do: [
           "铁门下半部那些很低、很小的抓痕……",
           "二十年前，他也是这样被关在这里。",
-          "他一定也拼命喊过。"
+          "他一定也拼命喊过。",
+          { sound: "knock" },
+          "……咚、咚、咚。",
+          "墙里传来三下很轻的敲击。很低，像是从地面附近传来的。",
+          "是水管吧。一定是水管。",
+          { set: "knock_heard" }, { heartbeat: true }
+        ] },
+        { if: "trapped !rescued", do: [
+          "铁门下半部那些很低、很小的抓痕……",
+          "二十年前，他也是这样被关在这里。"
         ] },
         { do: ["铁门的下半部，有很多很低、很小的抓痕。", "……"] }
       ] },

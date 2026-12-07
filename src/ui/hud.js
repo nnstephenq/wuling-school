@@ -22,6 +22,7 @@ WL.hud = {
       WL.game.showHints = !WL.game.showHints;
       WL.game.refresh();
     });
+    add(WL.audio.muted ? "声音：关" : "声音：开", () => { WL.audio.toggleMute(); WL.hud.render(); });
     add("菜单", () => WL.game.openMenu());
   }
 };

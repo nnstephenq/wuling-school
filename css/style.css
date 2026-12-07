@@ -328,6 +328,84 @@ html, body {
 .scare.hit .scare-flash { animation: flash 0.4s forwards; }
 #stage.shake { animation: shake 0.5s; }
 
+/* ---------- 气氛 ---------- */
+/* 镜头呼吸：放大一点点再慢慢晃，边缘不会露出黑边 */
+.scene-world { position: absolute; inset: 0; }
+.scene-world.breathing { animation: breathe 9s ease-in-out infinite; }
+@keyframes breathe {
+  0%, 100% { transform: scale(1.03) translate(0, 0); }
+  30% { transform: scale(1.035) translate(-0.25%, 0.15%); }
+  65% { transform: scale(1.03) translate(0.2%, -0.2%); }
+}
+.fog { position: absolute; inset: -20%; pointer-events: none; mix-blend-mode: screen; }
+.fog-a {
+  background: radial-gradient(ellipse 40% 25% at 30% 60%, rgba(200,205,195,0.35), transparent 70%),
+              radial-gradient(ellipse 35% 20% at 75% 40%, rgba(200,205,195,0.25), transparent 70%);
+  animation: fogA 60s linear infinite alternate;
+}
+.fog-b {
+  background: radial-gradient(ellipse 45% 22% at 60% 75%, rgba(190,195,185,0.3), transparent 70%),
+              radial-gradient(ellipse 30% 18% at 15% 35%, rgba(190,195,185,0.2), transparent 70%);
+  animation: fogB 80s linear infinite alternate;
+}
+@keyframes fogA { from { transform: translateX(-8%); } to { transform: translateX(8%); } }
+@keyframes fogB { from { transform: translateX(10%) translateY(2%); } to { transform: translateX(-10%) translateY(-2%); } }
+.dust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.light-flicker { position: absolute; inset: 0; background: rgba(0,0,0,0.55); opacity: 0; pointer-events: none; }
+.light-flicker.on { opacity: 1; }
+.flashlight.dead { background: rgba(0,0,0,0.97); }
+.flicker-dark { position: absolute; inset: 0; background: #000; pointer-events: none; animation: flickerDark 0.9s forwards; }
+@keyframes flickerDark { 0% { opacity: 0; } 10% { opacity: 0.8; } 20% { opacity: 0.2; } 35% { opacity: 0.9; } 60% { opacity: 0.4; } 100% { opacity: 0; } }
+
+/* 手电筒熄灭时的全黑 */
+.blackout { position: absolute; inset: 0; background: #000; }
+
+/* 惊吓后的心跳：画面边缘跟着心跳收缩 */
+.heartbeat-vignette {
+  position: absolute; inset: 0; pointer-events: none; z-index: 5;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(60,0,0,0.75) 100%);
+  animation: heartbeat 0.85s ease-in-out 6, fadeout 5.2s forwards;
+}
+@keyframes heartbeat { 0%, 100% { transform: scale(1.1); } 15% { transform: scale(1); } 30% { transform: scale(1.06); } 45% { transform: scale(1.01); } }
+@keyframes fadeout { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+
+/* 相框玻璃里的倒影 */
+.reflection { background: #000; animation: fadein 0.6s; }
+.reflection-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transform: scaleX(-1) scale(1.6); filter: brightness(0.35) blur(3px) contrast(1.2) grayscale(0.5);
+}
+.reflection-glass {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.08) 45%, transparent 55%),
+              radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.85) 100%);
+}
+/* 站在亮窗前面的黑影 */
+.reflection-kid { position: absolute; left: 46%; top: 22%; height: 62%; aspect-ratio: 2 / 3; opacity: 0; }
+.reflection-kid img { width: 100%; height: 100%; object-fit: contain; filter: blur(1.5px); }
+.reflection.hit .reflection-kid { animation: kidAppear 0.3s forwards; }
+.reflection.hit .scare-flash { animation: flash 0.4s forwards; }
+@keyframes kidAppear { from { opacity: 0; transform: scale(0.9); } to { opacity: 0.95; transform: scale(1.15); } }
+
+/* 突然出现在场景里的人物：边缘融进黑暗 */
+.scene-overlay.overlay-dark { z-index: 2; }   /* 放在手电筒的黑暗上面，玩家一定看得到 */
+.overlay-dark img { object-fit: contain; filter: contrast(1.1) brightness(1.05); }
+
+/* 黑板上的粉笔字 */
+.prop-chalk {
+  color: rgba(235,235,225,0.22); font-family: "KaiTi", "STKaiti", var(--font); font-size: 2.2em;
+  display: flex; align-items: center; justify-content: center; filter: blur(0.6px); transform: rotate(-3deg);
+}
+/* 远处一闪一闪的手电筒光 */
+.prop-farlight {
+  border-radius: 50%; background: radial-gradient(circle, rgba(255,245,215,0.95) 0%, rgba(255,240,200,0.4) 30%, transparent 70%);
+  animation: farlight 3s ease-in-out infinite;
+}
+@keyframes farlight { 0%, 100% { opacity: 0.9; } 40% { opacity: 0.6; } 45% { opacity: 0; } 55% { opacity: 0.8; } }
+
+/* 被关在地下时显示的手机电量 */
+.battery { position: absolute; left: 1.2em; top: 2.6em; font-size: 0.85em; color: #d6b38a; letter-spacing: 0.1em; pointer-events: none; }
+
 /* 右上角小提示 */
 #toast {
   position: absolute; right: 1em; top: 3.6em; display: flex; flex-direction: column; gap: 0.4em; align-items: flex-end; pointer-events: none;

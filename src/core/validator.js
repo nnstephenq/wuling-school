@@ -21,7 +21,8 @@ WL.validate = function () {
   const facts = GAME_NOTEBOOK.facts, qs = GAME_NOTEBOOK.questions;
   const known = ["say", "text", "me", "give", "show", "image", "caption", "set", "unset", "fact", "ask", "solve",
     "unlock", "goto", "memory", "chapter", "ghost", "flag", "choice", "if", "then", "else", "puzzle", "ok", "fail",
-    "run", "finalCase", "ending", "wait", "scare", "slam", "prompt"];
+    "run", "finalCase", "ending", "wait", "scare", "slam", "prompt", "sound", "jumpscare", "heartbeat",
+    "reflection", "flicker"];
 
   function checkCond(c, where) {
     if (!c) return;

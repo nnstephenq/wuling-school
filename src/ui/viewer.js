@@ -22,10 +22,11 @@ WL.viewer = {
         wrap.appendChild(t);
       }
       if (it.ghost) {
+        const gh = it.ghostLater && WL.state.has(it.ghostLater.flag) ? it.ghostLater : it.ghost;
         const g = el("div", "scene-overlay");
-        g.style.left = it.ghost.x + "%"; g.style.top = it.ghost.y + "%";
-        g.style.width = it.ghost.w + "%"; g.style.height = it.ghost.h + "%";
-        g.style.opacity = "0.35"; g.style.filter = "blur(1.2px)";
+        g.style.left = gh.x + "%"; g.style.top = gh.y + "%";
+        g.style.width = gh.w + "%"; g.style.height = gh.h + "%";
+        g.style.opacity = gh.opacity || "0.35"; g.style.filter = "blur(1.2px)";
         g.appendChild(imgEl("characters/lang_silhouette.png"));
         wrap.appendChild(g);
       }

@@ -34,8 +34,9 @@ WL.actions = {
     if (a.show) { D.close(); return WL.viewer.item(a.show, false); }
     if (a.image) { D.close(); return WL.viewer.image(a.image, a.caption); }
 
-    if (a.set) { S.set(a.set); return; }
-    if (a.unset) { S.unset(a.unset); return; }
+    // 旗标改变后，马上重画场景（例如人物出现、消失，蜡烛熄灭）
+    if (a.set) { S.set(a.set); WL.game.redrawScene(); return; }
+    if (a.unset) { S.unset(a.unset); WL.game.redrawScene(); return; }
     if (a.fact) { if (S.addFact(a.fact)) WL.game.notesChanged = true; return; }
     if (a.ask) { if (S.ask(a.ask)) WL.game.notesChanged = true; return; }
     if (a.solve) { if (S.solve(a.solve)) WL.game.notesChanged = true; return; }
@@ -59,11 +60,18 @@ WL.actions = {
       return WL.effects.ghost(a.ghost.rect);
     }
     if (a.scare) { D.close(); return WL.effects.scare(a.scare); }
-    if (a.slam) { D.close(); return WL.effects.slam(); }    if (a.wait) { return WL.util.wait(a.wait); }
+    if (a.slam) { D.close(); return WL.effects.slam(); }
+    if (a.sound) { WL.audio.play(a.sound); return; }
+    if (a.jumpscare) { D.close(); return WL.effects.jumpscare(a.jumpscare); }
+    if (a.heartbeat) { WL.effects.heartbeat(); return; }
+    if (a.reflection) { D.close(); return WL.effects.reflection(a.reflection); }
+    if (a.flicker) { D.close(); return WL.effects.flicker(); }    if (a.wait) { return WL.util.wait(a.wait); }
 
     if (a.choice) {
       const visible = a.choice.filter(c => !c.if || WL.cond(c.if));
-      const idx = await D.choose(visible.map(c => c.label), a.prompt);
+      // 提示文字里的 {battery} 会换成现在的手机电量
+      const prompt = a.prompt && a.prompt.replace("{battery}", S.data.battery || 0);
+      const idx = await D.choose(visible.map(c => c.label), prompt);
       return this.run(visible[idx].do);
     }
 
