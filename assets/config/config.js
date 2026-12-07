@@ -21,6 +21,22 @@ window.GAME_CONFIG = {
   // 打字效果的速度（每个字几毫秒）。设成 0 就一次显示整句
   typeSpeed: 28,
 
+  // 声音开关
+  //   ambience  背景的环境声（嗡嗡声、电流声、滴水声）
+  //   noises    安静时偶尔冒出来的怪声（木板响、敲击、脚步）
+  //   effects   剧情里的音效，只播放写在这个列表里的。可以加的名字：
+  //     "ma_stinger"   马国栋突然出现时的惊吓音效
+  //     "kid_stinger"  相框倒影里出现小孩时的惊吓音效
+  //     "footsteps"    手电筒熄灭后越来越近的脚步声
+  //     "heartbeat" 心跳  "bell" 钟声  "slam" 盖板关上  "whoosh" 风吹灭蜡烛
+  //     "static" 电话里的沙沙声  "creak" 木板响  "knock" 敲击  "click" 手电筒开关
+  //     "footsteps_far" 跟着你的脚步声  "drip" 滴水
+  sound: {
+    ambience: false,
+    noises: false,
+    effects: ["ma_stinger"]
+  },
+
   // 测试用：标题画面和菜单里显示“跳转章节”。正式发布前改成 false
   // 各章节的跳转点写在 assets/story/checkpoints.js
   chapterJump: true

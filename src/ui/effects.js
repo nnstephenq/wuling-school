@@ -88,7 +88,7 @@ WL.effects = {
         await wait(650);
         fs.classList.remove("flicker");
         fs.classList.add("hit");               // 人脸冲上来
-        WL.effects.scareSound();
+        WL.effects.scareSound("ma_stinger");
         document.getElementById("stage").classList.add("shake");
         await wait(500);
         document.getElementById("stage").classList.remove("shake");
@@ -117,7 +117,8 @@ WL.effects = {
   },
 
   // 用程序合成的惊吓音效（不需要音效文件）。onlyBoom: 只要低沉的一声
-  scareSound(onlyBoom) {
+  scareSound(name, onlyBoom) {
+    if (!WL.audio.allowed(name)) return;   // config.js 里没开这个音效就不播
     try {
       const ctx = WL.audio.ctx;
       if (!ctx) return;
@@ -176,7 +177,9 @@ WL.effects = {
     WL.audio.play("click");
     await wait(900);
     WL.audio.play(a.sound || "footsteps");
-    await wait(a.sound === "none" ? 400 : 3300);
+    // 有脚步声就等它走近；脚步声关掉了，黑暗就短一点
+    const steps = a.sound !== "none" && WL.audio.allowed(a.sound || "footsteps");
+    await wait(steps ? 3300 : 1600);
     WL.state.set(a.flag);
     WL.sceneView.render(WL.state.data.scene);
     WL.audio.play("click");
@@ -184,7 +187,7 @@ WL.effects = {
     const flash = el("div", "scare-flash");
     flash.style.animation = "flash 0.35s forwards";
     stage.appendChild(flash);
-    WL.effects.scareSound();
+    WL.effects.scareSound("ma_stinger");
     stage.classList.add("shake");
     await wait(500);
     stage.classList.remove("shake");
@@ -209,7 +212,7 @@ WL.effects = {
       (async () => {
         await wait(1800);                       // 先安静地看着玻璃
         fs.classList.add("hit");
-        WL.effects.scareSound();
+        WL.effects.scareSound("kid_stinger");
         document.getElementById("stage").classList.add("shake");
         await wait(450);
         document.getElementById("stage").classList.remove("shake");

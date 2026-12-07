@@ -38,6 +38,13 @@ WL.audio = {
     if (this.master) this.master.gain.setTargetAtTime(this.muted ? 0 : 0.8, this.ctx.currentTime, 0.1);
   },
 
+  // config.js 的 sound.effects 里有这个名字，才会播放
+  allowed(name) {
+    const s = GAME_CONFIG.sound;
+    if (!s) return true;
+    return (s.effects || []).includes(name);
+  },
+
   // ---------- 小工具 ----------
   noiseBuffer(seconds) {
     const len = Math.floor(this.ctx.sampleRate * seconds);
@@ -61,6 +68,9 @@ WL.audio = {
   // ---------- 环境声 ----------
   setAmbience(name, noises) {
     if (!this.ctx) return;
+    const cfg = GAME_CONFIG.sound || {};
+    if (cfg.ambience === false) name = null;
+    if (cfg.noises === false) noises = [];
     if (name !== this.ambientName) {
       if (this.ambient) {
         const old = this.ambient;
@@ -145,7 +155,7 @@ WL.audio = {
 
   // ---------- 一次性的声音 ----------
   play(name, vol) {
-    if (!this.ctx) return;
+    if (!this.ctx || !this.allowed(name)) return;
     const c = this.ctx, t = c.currentTime;
     const out = c.createGain(); out.gain.value = vol === undefined ? 1 : vol; out.connect(this.master);
 
@@ -194,7 +204,6 @@ WL.audio = {
       n.connect(f).connect(g).connect(out); n.start(t); lfo.start(t); lfo.stop(t + 3);
     }
     if (name === "slam") this.thump(out, t, 70, 1.4, 1.2);
-    if (name === "stinger") WL.effects.scareSound();
     if (name === "click") {           // 手电筒开关
       const n = this.noiseSource(0.05);
       const g = c.createGain(); this.env(g, t, 0.001, 0.4, 0.04);
