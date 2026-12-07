@@ -19,5 +19,9 @@ window.GAME_CONFIG = {
   showHotspots: false,
 
   // 打字效果的速度（每个字几毫秒）。设成 0 就一次显示整句
-  typeSpeed: 28
+  typeSpeed: 28,
+
+  // 测试用：标题画面和菜单里显示“跳转章节”。正式发布前改成 false
+  // 各章节的跳转点写在 assets/story/checkpoints.js
+  chapterJump: true
 };

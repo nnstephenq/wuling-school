@@ -2,11 +2,11 @@
  * 声音：全部用程序合成，不需要音效文件
  *
  *   环境声（一直在背景播放）：在 scenes.js 的场景里写 ambience: "wind" 等
- *     wind    风声（室外）
+ *     wind    室外：很低的嗡嗡声（原本的风声太像雨声，已经拿掉）
  *     room    空房间的低沉嗡嗡声
  *     drip    滴水声（地下）
  *     hall    祠堂：低沉的嗡嗡声 + 日光灯的电流声
- *     night   夜里：风声 + 很低的紧张长音
+ *     night   夜里：很低的紧张长音
  *   偶尔一声：场景里写 noises: ["creak", "knock"]，安静时会随机冒出来
  *   剧情里播放：{ sound: "名字" }，名字见下面 play() 里的列表
  *
@@ -109,10 +109,11 @@ WL.audio = {
       o.connect(f).connect(g).connect(out); o.start(); nodes.push(o);
     };
 
-    if (name === "wind") wind(0.18);
-    if (name === "room") { drone(55, 0.05); wind(0.04); }
+    // 风声（wind）听起来像下雨、太吵，已经不用了；室外场景改成很低的嗡嗡声
+    if (name === "wind") drone(48, 0.035);
+    if (name === "room") drone(55, 0.05);
     if (name === "hall") { drone(60, 0.04); hum(0.025); }
-    if (name === "night") { wind(0.12); drone(41, 0.07); }
+    if (name === "night") drone(41, 0.07);
     if (name === "drip") { drone(36, 0.08); this.dripLoop(out, nodes); }
     return { gain: out, nodes };
   },

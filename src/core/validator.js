@@ -99,6 +99,16 @@ WL.validate = function () {
     if (!d.options.some(o => o.correct)) errors.push(`推理 ${d.id}：没有正确答案（correct: true）`);
   });
 
+  (window.GAME_CHECKPOINTS || []).forEach(c => {
+    const w = `跳转点 ${c.id}`;
+    if (!scenes[c.scene]) errors.push(`${w}：场景“${c.scene}”不存在`);
+    (c.items || []).forEach(x => { if (!items[x]) errors.push(`${w}：物品“${x}”不存在`); });
+    (c.facts || []).forEach(x => { if (!facts[x]) errors.push(`${w}：笔记本里没有“${x}”`); });
+    (c.ask || []).concat(c.solve || []).forEach(x => { if (!qs[x]) errors.push(`${w}：没有“${x}”这个疑问`); });
+    (c.places || []).forEach(x => { if (!GAME_PLACES[x]) errors.push(`${w}：地点“${x}”不存在`); });
+    (c.deductions || []).forEach(x => { if (!GAME_DEDUCTIONS.some(dd => dd.id === x)) errors.push(`${w}：推理“${x}”不存在`); });
+  });
+
   const fc = window.GAME_FINAL_CASE;
   if (fc) {
     fc.claims.forEach((c, i) => c.answer.forEach(it => { if (!items[it]) errors.push(`结案第 ${i + 1} 件事：证据“${it}”不存在`); }));

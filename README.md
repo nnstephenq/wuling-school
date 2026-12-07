@@ -87,6 +87,7 @@ wuling-school/
 | 换图片 | 用同样的文件名覆盖 `assets/images/` 里的图 |
 | 换图后对齐点击位置 | `config.js` 把 `showHotspots` 改成 `true`，看虚线框，再改 `scenes.js` 里的 `rect` |
 | 打字速度 | `config.js` 的 `typeSpeed` |
+| 测试时直接跳到某一章 | 标题画面或菜单里的“跳转章节（测试用）”；跳转点写在 `assets/story/checkpoints.js`。正式发布前把 `config.js` 的 `chapterJump` 改成 `false` |
 
 > 为什么 assets 里用 `.js` 而不是 `.json`？双击打开网页时，浏览器不允许读取 `.json` 文件；`.js` 可以正常载入，所以不需要任何服务器。
 

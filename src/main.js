@@ -32,6 +32,11 @@ WL.game = {
     WL.hud.render();
     const choice = await WL.screens.title();
     WL.audio.init();   // 玩家点过按钮，浏览器才允许出声
+    if (choice === "jump") {
+      const id = await WL.screens.jumpMenu();
+      if (!id) return this.title();
+      return this.jumpTo(id);
+    }
     if (choice === "continue" && WL.state.load() && GAME_SCENES[WL.state.data.scene]) {
       this.inGame = true;
       this.lastSeenNotes = { facts: WL.state.data.facts.length, q: Object.keys(WL.state.data.questions) };
@@ -184,6 +189,37 @@ WL.game = {
     const r = await WL.screens.menu();
     if (r === "title") this.title();
     if (r === "restart") this.startNew();
+    if (r === "jump") {
+      const id = await WL.screens.jumpMenu();
+      if (id) this.jumpTo(id);
+    }
+  },
+
+  // 测试用：跳到某一章。把这一章之前所有跳转点的内容加起来，当作已经玩过
+  jumpTo(id) {
+    if (id === "prologue") return this.startNew();
+    WL.overlay.clear();
+    WL.state.reset();
+    const d = WL.state.data;
+    const add = (list, arr) => (arr || []).forEach(x => { if (!list.includes(x)) list.push(x); });
+    let target = null;
+    for (const c of GAME_CHECKPOINTS) {
+      (c.flags || []).forEach(f => WL.state.set(f));
+      add(d.items, c.items);
+      add(d.facts, c.facts);
+      (c.ask || []).forEach(q => { d.questions[q] = "open"; });
+      (c.solve || []).forEach(q => { d.questions[q] = "done"; });
+      add(d.places, c.places);
+      add(d.deductionsDone, c.deductions);
+      add(d.notified, c.deductions);
+      target = c;
+      if (c.id === id) break;
+    }
+    d.newNotes = false;
+    this.lastSeenNotes = { facts: d.facts.length, q: Object.keys(d.questions) };
+    this.inGame = true;
+    WL.util.toast("已跳转到：" + target.name);
+    this.play([{ goto: target.scene }]);
   },
 
   // ---------- 结案和结局 ----------
