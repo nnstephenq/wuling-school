@@ -49,7 +49,10 @@ window.GAME_CONFIG = {
     effectVolume: 0.5,   // 音效音量，0 到 1
     // 真实录音的背景声（assets/sounds/ 里的文件，在 scenes.js 的场景里写 sound: "文件名"）
     files: true,
-    fileVolume: 0.3      // 背景声音量，0 到 1
+    fileVolume: 0.3,     // 背景声音量，0 到 1
+    // 配乐（八音盒、结局的钢琴）
+    music: true,
+    musicVolume: 0.5     // 配乐音量，0 到 1
   },
 
   // 声音文件夹（相对于 index.html）

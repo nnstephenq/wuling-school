@@ -235,6 +235,7 @@ WL.effects = {
 
   // 结局画面。回传：玩家按了哪个按钮
   ending(e) {
+    if (e.music) WL.audio.playMusic(e.music, true);   // 结局配乐，循环到回标题
     return WL.overlay.open(close => {
       const { el, imgEl } = WL.util;
       const fs = el("div", "fullscreen ending");

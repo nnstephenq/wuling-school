@@ -62,6 +62,8 @@ WL.actions = {
     if (a.scare) { D.close(); return WL.effects.scare(a.scare); }
     if (a.slam) { D.close(); return WL.effects.slam(); }
     if (a.sound) { WL.audio.play(a.sound); return; }
+    // 配乐：{ music: "文件名" } 播放一次；{ music: false } 停止
+    if (a.music !== undefined) { if (a.music) WL.audio.playMusic(a.music); else WL.audio.stopMusic(); return; }
     if (a.jumpscare) { D.close(); return WL.effects.jumpscare(a.jumpscare); }
     if (a.heartbeat) { WL.effects.heartbeat(); return; }
     if (a.reflection) { D.close(); return WL.effects.reflection(a.reflection); }

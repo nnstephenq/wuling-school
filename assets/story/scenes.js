@@ -106,6 +106,7 @@ window.GAME_SCRIPTS = {
   // 第四章：找到弟弟后，被马国栋关在地下
   trapped: [
     "我握着木刻小鸟，在弟弟身边坐了很久。",
+    { music: false },                  // 八音盒慢慢停下
     "……手电筒又闪了一下。",
     // 惊吓 3：手电筒熄灭，头顶有脚步声；灯亮时，马国栋的脸正从洞口往下看
     { jumpscare: { image: "characters/ma_dark.png", flag: "ma_hole", sound: "steps_above" } },
@@ -952,6 +953,7 @@ window.GAME_SCENES = {
       { id: "bird", label: "小鞋旁边", rect: [29, 88, 13, 12], if: "item:found_lang", cases: [
         { if: "!item:bird", do: [
           "小鞋旁边，有一样小小的东西。",
+          { music: "music_box.webm" },   // 八音盒
           { give: "bird" },
           { memory: ["原来，这就是你说的惊喜。"] },
           { run: "trapped" }

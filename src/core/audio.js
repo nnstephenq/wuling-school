@@ -37,6 +37,7 @@ WL.audio = {
     try { localStorage.setItem("wuling-muted", this.muted ? "1" : "0"); } catch (e) { /* 忽略 */ }
     if (this.master) this.master.gain.setTargetAtTime(this.muted ? 0 : 0.8, this.ctx.currentTime, 0.1);
     if (this.bgFile) this.bgFile.muted = this.muted;
+    if (this.music) this.music.muted = this.muted;
   },
 
   // config.js 的 sound.effects 里有这个名字，才会播放
@@ -95,6 +96,37 @@ WL.audio = {
     el.muted = this.muted;
     el.play().then(() => fadeTo(el, target, 1500)).catch(() => { /* 浏览器还不让出声，就算了 */ });
     this.bgFile = el;
+  },
+
+  // ---------- 配乐（叠在背景声上面，和背景声分开） ----------
+  // 剧情里写 { music: "music_box.webm" } 播放一次；结局写 music 会循环播放
+  music: null,
+  musicName: null,
+  playMusic(name, loop) {
+    const cfg = GAME_CONFIG.sound || {};
+    if (cfg.music === false || !name) return;
+    if (name === this.musicName && this.music && !this.music.paused) return;
+    this.stopMusic(400);
+    const el = new Audio(GAME_CONFIG.soundRoot + name);
+    el.loop = !!loop;
+    el.volume = cfg.musicVolume === undefined ? 0.5 : cfg.musicVolume;
+    el.muted = this.muted;
+    el.play().catch(() => { /* 浏览器还不让出声，就算了 */ });
+    el.onended = () => { if (this.music === el) { this.music = null; this.musicName = null; } };
+    this.music = el;
+    this.musicName = name;
+  },
+  stopMusic(ms) {
+    const el = this.music;
+    this.music = null;
+    this.musicName = null;
+    if (!el) return;
+    const from = el.volume, t0 = Date.now(), dur = ms || 800;
+    const timer = setInterval(() => {
+      const k = Math.min(1, (Date.now() - t0) / dur);
+      el.volume = from * (1 - k);
+      if (k >= 1) { clearInterval(timer); el.pause(); }
+    }, 50);
   },
 
   // ---------- 环境声 ----------

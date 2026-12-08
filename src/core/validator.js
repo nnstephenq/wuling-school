@@ -22,7 +22,7 @@ WL.validate = function () {
   const known = ["say", "text", "me", "give", "show", "image", "caption", "set", "unset", "fact", "ask", "solve",
     "unlock", "goto", "memory", "chapter", "ghost", "flag", "choice", "if", "then", "else", "puzzle", "ok", "fail",
     "run", "finalCase", "ending", "wait", "scare", "slam", "prompt", "sound", "jumpscare", "heartbeat",
-    "reflection", "flicker"];
+    "reflection", "flicker", "music"];
 
   function checkCond(c, where) {
     if (!c) return;
