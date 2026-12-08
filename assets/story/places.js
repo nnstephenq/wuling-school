@@ -5,6 +5,7 @@
  *   why    地图上显示的一句话：为什么要去
  *   scenes 进入哪个场景。可以按条件选：第一个条件成立的会被选中
  *   links  地图上画连线的地点
+ *   label  写 "above" 时，名字放在圆点上方（默认在下方）
  * 地点要用 { unlock: "id" } 才会出现在地图上（一开始就有的写在 config.js 的 startPlaces）
  */
 window.GAME_PLACES = {
@@ -24,12 +25,12 @@ window.GAME_PLACES = {
     links: ["school"]
   },
   school: {
-    name: "雾岭小学（旧址）", x: 66, y: 26, why: "钥匙是学校的",
+    name: "雾岭小学（旧址）", x: 70, y: 30, why: "钥匙是学校的", label: "above",
     scenes: [{ if: "ch4", scene: "playground_night" }, { scene: "playground" }],
     links: []
   },
   clinic: {
-    name: "村卫生院", x: 82, y: 38, why: "原来学校的医务室楼",
+    name: "村卫生院", x: 70, y: 41, why: "原来学校的医务室楼",
     scenes: [{ scene: "ward" }],
     links: ["school"]
   }
@@ -41,5 +42,5 @@ window.GAME_PLACES = {
  *   if   什么条件下才画（例如学校出现在地图上以后）
  */
 window.GAME_MAP_AREAS = [
-  { name: "山上 · 学校旧址", x: 54, y: 6, w: 42, h: 48, if: "ch2" }
+  { name: "山上 · 学校旧址", x: 58, y: 8, w: 24, h: 52, if: "ch2" }
 ];

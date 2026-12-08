@@ -226,22 +226,25 @@ html, body {
 .map { position: relative; width: 100%; aspect-ratio: 16 / 8; background: #1b1e1b; border-radius: 0.3em; overflow: hidden;
   background-image: radial-gradient(circle at 30% 40%, rgba(80,90,70,0.25), transparent 50%), radial-gradient(circle at 75% 30%, rgba(80,90,70,0.2), transparent 45%); }
 .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* 圆点正好落在 (x, y)：名字在下方时往上移半个圆点；名字在上方时整个往上移 */
 .map-node {
-  position: absolute; transform: translate(-50%, -50%); text-align: center; cursor: pointer; font-size: 0.9em;
+  position: absolute; transform: translate(-50%, -0.55em); text-align: center; cursor: pointer; font-size: 0.9em;
 }
+.map-node.label-above { transform: translate(-50%, calc(-100% + 0.55em)); }
+.map-node.label-above .dot { margin: 0.3em auto 0; }
 .map-node .dot {
   width: 1.1em; height: 1.1em; border-radius: 50%; margin: 0 auto 0.3em; background: var(--accent);
   box-shadow: 0 0 0.8em var(--accent);
 }
 .map-node.here .dot { background: #e8e4da; box-shadow: 0 0 1em #fff; }
 .map-node:hover { color: var(--accent); }
-.map-node > div:nth-child(2) { white-space: nowrap; }   /* 地点名字不换行 */
+.map-node .map-name { white-space: nowrap; }   /* 地点名字不换行 */
 .map-area {
   position: absolute; border: 1px dashed rgba(184,154,90,0.45); border-radius: 0.8em;
   background: rgba(184,154,90,0.05); pointer-events: none;
 }
 .map-area-name { position: absolute; left: 0.7em; top: 0.4em; font-size: 0.75em; color: rgba(184,154,90,0.8); letter-spacing: 0.15em; }
-.map-node .why { font-size: 0.75em; color: var(--dim); max-width: 12em; }
+.map-node .why { font-size: 0.75em; color: var(--dim); max-width: 12em; margin: 0 auto; }
 
 /* 推理 / 结案 */
 .deduction .question { font-size: 1.15em; margin-bottom: 1em; line-height: 1.7; }

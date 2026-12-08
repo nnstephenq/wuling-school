@@ -34,11 +34,15 @@ WL.mapView = {
       });
       open.forEach(id => {
         const p = GAME_PLACES[id];
-        const n = el("div", "map-node" + (id === currentPlace ? " here" : ""));
+        // label: "above" 时，名字写在圆点上方；默认写在下方。圆点永远正好在 (x, y)
+        const above = p.label === "above";
+        const n = el("div", "map-node" + (id === currentPlace ? " here" : "") + (above ? " label-above" : ""));
         n.style.left = p.x + "%"; n.style.top = p.y + "%";
-        n.appendChild(el("div", "dot"));
-        n.appendChild(el("div", null, p.name + (id === currentPlace ? "（现在）" : "")));
-        n.appendChild(el("div", "why", p.why));
+        const dot = el("div", "dot");
+        const name = el("div", "map-name", p.name + (id === currentPlace ? "（现在）" : ""));
+        const why = el("div", "why", p.why);
+        if (above) n.append(why, name, dot);
+        else n.append(dot, name, why);
         n.onclick = () => close(id);
         map.appendChild(n);
       });
