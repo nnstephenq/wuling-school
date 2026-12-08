@@ -181,7 +181,8 @@ window.GAME_SCRIPTS = {
     { set: "rescued" }, { solve: "q_escape" },
     "该带你回家了。",
     "也该让所有人知道，那晚到底发生了什么。",
-    { finalCase: true }
+    { caption: ["第二天一早。", "老周出殡之前。"] },
+    { goto: "hall_trial" }
   ]
 };
 
@@ -962,11 +963,7 @@ window.GAME_SCENES = {
       { id: "jars", label: "玻璃罐", rect: [83, 42, 17, 24], do: ["架子上的玻璃罐积满了灰。"] },
       // 被关以后，玩家一定会先去推盖板；推不动时发现边上的缝，顺势找到信号
       { id: "hole", label: "上去的洞口", rect: [22, 5, 19, 19], cases: [
-        { if: "rescued", do: [
-          "该带你回家了。",
-          "也该让所有人知道，那晚到底发生了什么。",
-          { finalCase: true }
-        ] },
+        { if: "rescued", do: [{ goto: "hall_trial" }] },
         { if: "trapped !signal", do: [
           "我踩着掉下来的碎砖堆爬上去，用肩膀去顶那块铁盖板。",
           "纹丝不动。上面压着很重的东西。",
@@ -992,6 +989,30 @@ window.GAME_SCENES = {
     ],
     exits: [
       { label: "拿出手机", if: "trapped !rescued", do: [{ run: "phone" }] }
+    ]
+  },
+
+  // ============ 结案：第二天早上，在祠堂当着全村人 ============
+  hall_trial: {
+    name: "祠堂（第二天早上）",
+    bg: "scenes/ancestral_hall.jpg",
+    noMap: true,
+    ambience: "hall",
+    overlays: [{ image: "characters/zhou_portrait.png", rect: [50.3, 39.6, 8.5, 22], style: "portrait" }],
+    firstEnter: [
+      "老周出殡的这天早上，祠堂里挤满了人。",
+      "何医生站在我身边。陈姨站在门口，手里攥着那本旧账本。",
+      "马国栋没有来。",
+      "村民们低声议论着，看着我，也看着供桌上老周的遗像。",
+      { finalCase: true }
+    ],
+    hotspots: [
+      // 结案时按了“再想想”，可以在这里重新开始
+      { id: "trial", label: "老周的遗像前（摆出证据）", rect: [42, 30, 26, 50], do: [{ finalCase: true }] },
+      { id: "villagers", label: "村民们", rect: [0, 64, 15, 36], do: [
+        { villagers: "……真的是马老师？" },
+        { villagers: "老周到死都没敢说……" }
+      ] }
     ]
   }
 };

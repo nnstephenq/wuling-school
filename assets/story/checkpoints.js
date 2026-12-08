@@ -69,16 +69,16 @@ window.GAME_CHECKPOINTS = [
     flags: ["ma_met", "entered:duty_night"]
   },
   {
-    id: "final", name: "结案（被救出来以后）",
-    scene: "basement",
+    id: "final", name: "结案（第二天早上，祠堂）",
+    scene: "hall_trial",
     flags: ["entered:basement", "trapped", "rescued", "signal", "knock_heard"],
     items: ["found_lang", "bird"],
     facts: ["trapped"],
     solve: ["q_down", "q_escape"]
   },
   {
-    id: "final_ghosts", name: "结案（已碰到全部怪事，可打出隐藏结局）",
-    scene: "basement",
+    id: "final_ghosts", name: "结案（祠堂，已碰到全部怪事，可打出隐藏结局）",
+    scene: "hall_trial",
     flags: ["ghost_window", "ghost_song", "ghost_bell", "ghost_steps"]
   }
 ];
