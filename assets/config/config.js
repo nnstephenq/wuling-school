@@ -34,8 +34,14 @@ window.GAME_CONFIG = {
   sound: {
     ambience: false,
     noises: false,
-    effects: ["ma_stinger"]
+    effects: ["ma_stinger"],
+    // 真实录音的背景声（assets/sounds/ 里的文件，在 scenes.js 的场景里写 sound: "文件名"）
+    files: true,
+    fileVolume: 0.3      // 背景声音量，0 到 1
   },
+
+  // 声音文件夹（相对于 index.html）
+  soundRoot: "assets/sounds/",
 
   // 测试用：标题画面和菜单里显示“跳转章节”。正式发布前改成 false
   // 各章节的跳转点写在 assets/story/checkpoints.js

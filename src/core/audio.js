@@ -36,6 +36,7 @@ WL.audio = {
     this.muted = !this.muted;
     try { localStorage.setItem("wuling-muted", this.muted ? "1" : "0"); } catch (e) { /* 忽略 */ }
     if (this.master) this.master.gain.setTargetAtTime(this.muted ? 0 : 0.8, this.ctx.currentTime, 0.1);
+    if (this.bgFile) this.bgFile.muted = this.muted;
   },
 
   // config.js 的 sound.effects 里有这个名字，才会播放
@@ -63,6 +64,35 @@ WL.audio = {
     gainNode.gain.setValueAtTime(0.0001, t);
     gainNode.gain.exponentialRampToValueAtTime(peak, t + attack);
     gainNode.gain.exponentialRampToValueAtTime(0.0001, t + attack + decay);
+  },
+
+  // ---------- 背景声文件（assets/sounds/ 里的真实录音） ----------
+  // 场景里写 sound: "amb_hall_day.webm"。用 <audio> 播放，双击打开网页也能用
+  bgFile: null,
+  bgName: null,
+  setBgFile(name) {
+    const cfg = GAME_CONFIG.sound || {};
+    if (cfg.files === false) name = null;
+    if (name === this.bgName) return;
+    const target = cfg.fileVolume === undefined ? 0.3 : cfg.fileVolume;
+    const fadeTo = (el, to, ms, done) => {
+      const from = el.volume, t0 = Date.now();
+      const timer = setInterval(() => {
+        const k = Math.min(1, (Date.now() - t0) / ms);
+        el.volume = from + (to - from) * k;
+        if (k >= 1) { clearInterval(timer); if (done) done(); }
+      }, 50);
+    };
+    if (this.bgFile) { const old = this.bgFile; fadeTo(old, 0, 1200, () => old.pause()); }
+    this.bgFile = null;
+    this.bgName = name;
+    if (!name) return;
+    const el = new Audio(GAME_CONFIG.soundRoot + name);
+    el.loop = true;
+    el.volume = 0;
+    el.muted = this.muted;
+    el.play().then(() => fadeTo(el, target, 1500)).catch(() => { /* 浏览器还不让出声，就算了 */ });
+    this.bgFile = el;
   },
 
   // ---------- 环境声 ----------

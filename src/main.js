@@ -27,6 +27,7 @@ WL.game = {
     WL.overlay.clear();
     WL.atmosphere.clear();
     WL.audio.setAmbience(null);
+    WL.audio.setBgFile(null);
     document.getElementById("scene-layer").innerHTML = "";
     document.getElementById("scene-layer").className = "";
     WL.hud.render();
@@ -242,6 +243,7 @@ WL.game = {
     WL.overlay.clear();
     WL.atmosphere.clear();
     WL.audio.setAmbience(null);
+    WL.audio.setBgFile(null);
     const e = Object.assign({}, GAME_ENDINGS[id]);
     if (nextId) e.continueLabel = "继续";
     await WL.effects.ending(e);

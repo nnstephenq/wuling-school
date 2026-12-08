@@ -8,6 +8,7 @@
  *   bg          背景图（assets/images/ 下面的路径）。不写就是全黑
  *   night       true：把图调暗，加上跟着鼠标走的手电筒光
  *   noMap       true：这个场景不能打开地图（离不开）
+ *   sound       背景声文件（放在 assets/sounds/），例如 "amb_hall_day.webm"
  *   firstEnter  第一次进来时发生的事
  *   overlays    叠在图上的图片：{ image, rect, style }
  *   props       用程序画的临时物件（图上没画出来的东西）：{ type, rect }
@@ -387,6 +388,7 @@ window.GAME_SCENES = {
 
   hall: {
     name: "祠堂",
+    sound: "amb_hall_day.webm",   // 远处办丧事的唢呐
     bg: "scenes/ancestral_hall.jpg",
     ambience: "hall",
     noises: ["creak"],
@@ -995,6 +997,7 @@ window.GAME_SCENES = {
   // ============ 结案：第二天早上，在祠堂当着全村人 ============
   hall_trial: {
     name: "祠堂（第二天早上）",
+    sound: "amb_hall_day.webm",
     bg: "scenes/ancestral_hall.jpg",
     noMap: true,
     ambience: "hall",

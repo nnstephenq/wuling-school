@@ -106,3 +106,4 @@ wuling-school/
 |---|---|---|
 | 图片 | 豆包 AI 生成（临时版，之后换 Gemini 版） | 按豆包的使用条款 |
 | 音效 | 程序合成（Web Audio） | 原创 |
+| 祠堂的唢呐（`assets/sounds/amb_hall_day.webm`） | [Pixabay：Funeral music (close)](https://pixabay.com/sound-effects/musical-funeral-music-close-23823/)，原作者 martian（Freesound），截取 0:14–0:41 并加了远处效果 | Pixabay Content License |
