@@ -997,7 +997,6 @@ window.GAME_SCENES = {
   // ============ 结案：第二天早上，在祠堂当着全村人 ============
   hall_trial: {
     name: "祠堂（第二天早上）",
-    sound: "amb_hall_day.webm",
     bg: "scenes/ancestral_hall.jpg",
     noMap: true,
     ambience: "hall",
