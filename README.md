@@ -116,6 +116,7 @@ wuling-school/
 | 第四章夜晚（`amb_night.webm`） | [Pixabay：Countryside Ambience Night Nearby Road](https://pixabay.com/sound-effects/nature-countryside-ambience-night-nearby-road-234023/)，作者 Alex_Jauk，整段 29 秒 | Pixabay Content License |
 | 铜钟（`sfx_bell_toll.webm`） | [Pixabay：For whom the bell tolls](https://pixabay.com/sound-effects/horror-quot-for-whom-the-bell-tolls-quot-sound-effect-411714/)，作者 Alban_Gogh，前 4 秒 | Pixabay Content License |
 | 木头吱呀（`sfx_creak.webm`） | [Pixabay：Creaking Wood](https://pixabay.com/sound-effects/film-special-effects-creaking-wood-199971/)，作者 VoiceBosch，前 3 秒 | Pixabay Content License |
+| 马国栋出现的惊吓音效（`sfx_ma_stinger.webm`） | [Pixabay：Horror Impact Hit](https://pixabay.com/sound-effects/horror-horror-impact-hit-567238/)，作者 Universfield，0:00.08–0:03，去掉开头空白 | Pixabay Content License |
 | 八音盒（`music_box.webm`） | [Pixabay：Music Box](https://pixabay.com/sound-effects/musical-music-box-34179/)，freesound_community，整段 34 秒 | Pixabay Content License |
 | 结局的钢琴（`music_ending.webm`） | [Pixabay：Soft Piano - 100 BPM](https://pixabay.com/sound-effects/musical-soft-piano-100-bpm-121529/)，作者 royalty_free_music，整段 19 秒 | Pixabay Content License |
 | 远处的狗叫（`sfx_dog_far.webm`） | [Pixabay：A dog barks in the street](https://pixabay.com/sound-effects/film-special-effects-a-dog-barks-in-the-street-272076/)，作者 spinopel，前 3 秒，加了远处效果 | Pixabay Content License |

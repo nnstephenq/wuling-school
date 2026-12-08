@@ -25,7 +25,7 @@ window.GAME_CONFIG = {
   //   ambience  程序合成的环境声（嗡嗡声、电流声）。已经换成真实录音，所以关掉
   //   noises    安静时偶尔冒出来的声音（场景里写 noises: [...]），只会播放 effects 列表里有的
   //   effects   音效，只播放写在这个列表里的。可以加的名字：
-  //     "ma_stinger"   马国栋突然出现时的惊吓音效
+  //     "ma_stinger"   马国栋突然出现时的惊吓音效（真实录音）
   //     "kid_stinger"  相框倒影里出现小孩时的惊吓音效
   //     "footsteps"    手电筒熄灭后越来越近的脚步声
   //     "bell" 铜钟  "creak" 木头吱呀  "metal_bang" 铁皮被风吹动
@@ -39,6 +39,7 @@ window.GAME_CONFIG = {
     effects: ["ma_stinger", "bell", "creak", "metal_bang", "dog_far", "steps_above", "knock"],
     // 用真实录音播放的音效（assets/sounds/ 里的文件）；没写在这里的就用程序合成
     effectFiles: {
+      ma_stinger: "sfx_ma_stinger.webm",
       bell: "sfx_bell_toll.webm",
       creak: "sfx_creak.webm",
       metal_bang: "sfx_metal_bang.webm",

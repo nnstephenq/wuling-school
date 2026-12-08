@@ -119,6 +119,8 @@ WL.effects = {
   // 用程序合成的惊吓音效（不需要音效文件）。onlyBoom: 只要低沉的一声
   scareSound(name, onlyBoom) {
     if (!WL.audio.allowed(name)) return;   // config.js 里没开这个音效就不播
+    // config.js 的 effectFiles 里有这个惊吓音效的文件，就播放真实录音（音量是普通音效的两倍）
+    if (((GAME_CONFIG.sound || {}).effectFiles || {})[name]) { WL.audio.play(name, 2); return; }
     try {
       const ctx = WL.audio.ctx;
       if (!ctx) return;
