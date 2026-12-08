@@ -25,6 +25,13 @@ WL.mapView = {
         });
       });
       map.appendChild(svg);
+      // 虚线框起来的区域（例如学校旧址，卫生院就在里面）
+      (window.GAME_MAP_AREAS || []).forEach(a => {
+        if (a.if && !WL.cond(a.if)) return;
+        const box = WL.util.place(el("div", "map-area"), [a.x, a.y, a.w, a.h]);
+        box.appendChild(el("div", "map-area-name", a.name));
+        map.appendChild(box);
+      });
       open.forEach(id => {
         const p = GAME_PLACES[id];
         const n = el("div", "map-node" + (id === currentPlace ? " here" : ""));

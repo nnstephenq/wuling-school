@@ -24,13 +24,22 @@ window.GAME_PLACES = {
     links: ["school"]
   },
   school: {
-    name: "雾岭小学（旧址）", x: 74, y: 24, why: "钥匙是学校的",
+    name: "雾岭小学（旧址）", x: 66, y: 26, why: "钥匙是学校的",
     scenes: [{ if: "ch4", scene: "playground_night" }, { scene: "playground" }],
     links: []
   },
   clinic: {
-    name: "村卫生院", x: 88, y: 46, why: "原来学校的医务室楼",
+    name: "村卫生院", x: 82, y: 38, why: "原来学校的医务室楼",
     scenes: [{ scene: "ward" }],
     links: ["school"]
   }
 };
+
+/*
+ * 地图上用虚线框起来的区域（只是画出来，点不了）
+ *   name 区域名字   x, y, w, h 位置和大小（百分比）
+ *   if   什么条件下才画（例如学校出现在地图上以后）
+ */
+window.GAME_MAP_AREAS = [
+  { name: "山上 · 学校旧址", x: 54, y: 6, w: 42, h: 48, if: "ch2" }
+];

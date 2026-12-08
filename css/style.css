@@ -235,6 +235,12 @@ html, body {
 }
 .map-node.here .dot { background: #e8e4da; box-shadow: 0 0 1em #fff; }
 .map-node:hover { color: var(--accent); }
+.map-node > div:nth-child(2) { white-space: nowrap; }   /* 地点名字不换行 */
+.map-area {
+  position: absolute; border: 1px dashed rgba(184,154,90,0.45); border-radius: 0.8em;
+  background: rgba(184,154,90,0.05); pointer-events: none;
+}
+.map-area-name { position: absolute; left: 0.7em; top: 0.4em; font-size: 0.75em; color: rgba(184,154,90,0.8); letter-spacing: 0.15em; }
 .map-node .why { font-size: 0.75em; color: var(--dim); max-width: 12em; }
 
 /* 推理 / 结案 */
