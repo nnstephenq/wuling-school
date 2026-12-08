@@ -22,19 +22,27 @@ window.GAME_CONFIG = {
   typeSpeed: 28,
 
   // 声音开关
-  //   ambience  背景的环境声（嗡嗡声、电流声、滴水声）
-  //   noises    安静时偶尔冒出来的怪声（木板响、敲击、脚步）
-  //   effects   剧情里的音效，只播放写在这个列表里的。可以加的名字：
+  //   ambience  程序合成的环境声（嗡嗡声、电流声）。已经换成真实录音，所以关掉
+  //   noises    安静时偶尔冒出来的声音（场景里写 noises: [...]），只会播放 effects 列表里有的
+  //   effects   音效，只播放写在这个列表里的。可以加的名字：
   //     "ma_stinger"   马国栋突然出现时的惊吓音效
   //     "kid_stinger"  相框倒影里出现小孩时的惊吓音效
   //     "footsteps"    手电筒熄灭后越来越近的脚步声
-  //     "heartbeat" 心跳  "bell" 钟声  "slam" 盖板关上  "whoosh" 风吹灭蜡烛
-  //     "static" 电话里的沙沙声  "creak" 木板响  "knock" 敲击  "click" 手电筒开关
+  //     "bell" 铜钟  "creak" 木头吱呀  "metal_bang" 铁皮被风吹动（这三个用真实录音）
+  //     "heartbeat" 心跳  "slam" 盖板关上  "whoosh" 风吹灭蜡烛
+  //     "static" 电话里的沙沙声  "knock" 敲击  "click" 手电筒开关
   //     "footsteps_far" 跟着你的脚步声  "drip" 滴水
   sound: {
     ambience: false,
-    noises: false,
-    effects: ["ma_stinger"],
+    noises: true,
+    effects: ["ma_stinger", "bell", "creak", "metal_bang"],
+    // 用真实录音播放的音效（assets/sounds/ 里的文件）；没写在这里的就用程序合成
+    effectFiles: {
+      bell: "sfx_bell_toll.webm",
+      creak: "sfx_creak.webm",
+      metal_bang: "sfx_metal_bang.webm"
+    },
+    effectVolume: 0.5,   // 音效音量，0 到 1
     // 真实录音的背景声（assets/sounds/ 里的文件，在 scenes.js 的场景里写 sound: "文件名"）
     files: true,
     fileVolume: 0.3      // 背景声音量，0 到 1

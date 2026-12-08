@@ -110,3 +110,10 @@ wuling-school/
 | 小黑屋的滴水声（`amb_basement.webm`） | [Pixabay：Cave Water Dripping](https://pixabay.com/sound-effects/film-special-effects-cave-water-dripping-625149/)，作者 ZenoSounds，整段 18 秒 | Pixabay Content License |
 | 村口的虫鸣鸟叫（`amb_village.webm`） | [Pixabay：Birds, Insects Burmese–voices in Background](https://pixabay.com/sound-effects/nature-birds-insects-burmesevoices-in-background-33597/)，freesound_community，整段 59 秒 | Pixabay Content License |
 | 老房子的风声（`amb_home.webm`） | [Pixabay：House Terrace Wind Ambience](https://pixabay.com/sound-effects/city-house-terrace-wind-ambience-soundque-field-recording-445579/)，作者 Soundque，整段 38 秒 | Pixabay Content License |
+| 操场白天（`amb_playground.webm`） | [Pixabay：Outdoor Noises Ambience Country Side](https://pixabay.com/sound-effects/nature-outdoor-noises-ambience-country-side-421417/)，作者 Alex_Jauk，整段 | Pixabay Content License |
+| 教室、值班室（`amb_ruin.webm`） | [Pixabay：017217_Room Tone](https://pixabay.com/sound-effects/film-special-effects-017217-room-tone-55422/)，freesound_community，0:00–1:00 | Pixabay Content License |
+| 卫生院的挂钟（`amb_clinic.webm`） | [Pixabay：Clock-LivingRoom-Subdued-chimes](https://pixabay.com/sound-effects/household-clock-livingroom-subdued-chimes-blending-with-the-ticking-344188/)，作者 Soul_Serenity_Sounds，整段 8 秒 | Pixabay Content License |
+| 第四章夜晚（`amb_night.webm`） | [Pixabay：Countryside Ambience Night Nearby Road](https://pixabay.com/sound-effects/nature-countryside-ambience-night-nearby-road-234023/)，作者 Alex_Jauk，整段 29 秒 | Pixabay Content License |
+| 铜钟（`sfx_bell_toll.webm`） | [Pixabay：For whom the bell tolls](https://pixabay.com/sound-effects/horror-quot-for-whom-the-bell-tolls-quot-sound-effect-411714/)，作者 Alban_Gogh，前 4 秒 | Pixabay Content License |
+| 木头吱呀（`sfx_creak.webm`） | [Pixabay：Creaking Wood](https://pixabay.com/sound-effects/film-special-effects-creaking-wood-199971/)，作者 VoiceBosch，前 3 秒 | Pixabay Content License |
+| 铁皮被风吹动（`sfx_metal_bang.webm`） | [Pixabay：Aluminum Sheet Rumble PS-002](https://pixabay.com/sound-effects/film-special-effects-aluminum-sheet-rumble-ps-002-389394/)，作者 AudioPapkin，整段 | Pixabay Content License |

@@ -465,10 +465,11 @@ window.GAME_SCENES = {
   // ============ 第二章 ============
   playground: {
     name: "学校操场",
+    sound: "amb_playground.webm",  // 乡下的室外声
     bg: "scenes/playground.jpg",
     ambience: "wind",
     fog: 0.5,
-    noises: ["creak"],
+    noises: ["metal_bang"],     // 偶尔铁皮被风吹动
     firstEnter: [
       "学校外面围了一圈施工围挡，大门锁着。",
       "我沿着后山的小路绕到学校后面，找到了围挡上的一个破口。",
@@ -510,6 +511,7 @@ window.GAME_SCENES = {
 
   classroom: {
     name: "教室",
+    sound: "amb_ruin.webm",        // 空房间的声音
     bg: "scenes/classroom.jpg",
     ambience: "room",
     dust: true,
@@ -580,6 +582,7 @@ window.GAME_SCENES = {
 
   duty_room: {
     name: "宿舍楼·值班室",
+    sound: "amb_ruin.webm",
     bg: "scenes/duty_room.jpg",
     ambience: "room",
     dust: true,
@@ -637,6 +640,7 @@ window.GAME_SCENES = {
   // ============ 第三章 ============
   ward: {
     name: "村卫生院·病房",
+    sound: "amb_clinic.webm",      // 挂钟滴答
     bg: "scenes/clinic_ward.jpg",
     ambience: "hall",
     lights: "flicker",
@@ -700,6 +704,7 @@ window.GAME_SCENES = {
 
   office: {
     name: "院长室（原校长室）",
+    sound: "amb_clinic.webm",
     bg: "scenes/principal_office.jpg",
     ambience: "room",
     dust: true,
@@ -735,11 +740,12 @@ window.GAME_SCENES = {
   // ============ 第四章（夜） ============
   playground_night: {
     name: "学校操场（夜）",
+    sound: "amb_night.webm",       // 乡下的夜晚
     bg: "scenes/playground.jpg",
     night: true,
     ambience: "night",
     fog: 0.4,
-    noises: ["creak", "footsteps_far"],
+    noises: ["metal_bang", "footsteps_far"],
     firstEnter: ["夜里的学校，比白天更安静。手电筒的光只照得到眼前一小片。"],
     props: [
       // 远处有人拿着手电筒看着你（其实是马国栋在跟踪）
@@ -782,6 +788,7 @@ window.GAME_SCENES = {
 
   hall_night: {
     name: "祠堂（夜）",
+    sound: "amb_night.webm",
     bg: "scenes/ancestral_hall_night.jpg",
     ambience: "hall",
     noises: ["creak", "knock"],
@@ -833,6 +840,7 @@ window.GAME_SCENES = {
 
   duty_night: {
     name: "值班室（夜）",
+    sound: "amb_night.webm",
     bg: "scenes/duty_room.jpg",
     night: true,
     ambience: "night",

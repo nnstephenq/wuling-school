@@ -187,7 +187,18 @@ WL.audio = {
 
   // ---------- 一次性的声音 ----------
   play(name, vol) {
-    if (!this.ctx || !this.allowed(name)) return;
+    if (!this.allowed(name)) return;
+    // config.js 的 sound.effectFiles 里有对应的声音文件，就播放文件（真实录音），否则用程序合成
+    const cfg = GAME_CONFIG.sound || {};
+    const file = (cfg.effectFiles || {})[name];
+    if (file) {
+      const el = new Audio(GAME_CONFIG.soundRoot + file);
+      el.volume = Math.min(1, (cfg.effectVolume === undefined ? 0.5 : cfg.effectVolume) * (vol === undefined ? 1 : vol));
+      el.muted = this.muted;
+      el.play().catch(() => { /* 浏览器还不让出声，就算了 */ });
+      return;
+    }
+    if (!this.ctx) return;
     const c = this.ctx, t = c.currentTime;
     const out = c.createGain(); out.gain.value = vol === undefined ? 1 : vol; out.connect(this.master);
 
