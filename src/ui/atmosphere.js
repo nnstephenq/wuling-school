@@ -66,7 +66,7 @@ WL.atmosphere = {
     }
 
     WL.audio.setAmbience(s.ambience || null, s.noises || []);
-    WL.audio.setBgFile(s.sound || null);
+    WL.audio.setBgFile(s.sound || null, s.soundVolume);
   },
 
   dust(root, night) {

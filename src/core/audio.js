@@ -70,11 +70,13 @@ WL.audio = {
   // 场景里写 sound: "amb_hall_day.webm"。用 <audio> 播放，双击打开网页也能用
   bgFile: null,
   bgName: null,
-  setBgFile(name) {
+  // volume：这个场景的音量倍数（场景里写 soundVolume，例如 0.5 就是一半）
+  setBgFile(name, volume) {
     const cfg = GAME_CONFIG.sound || {};
     if (cfg.files === false) name = null;
     if (name === this.bgName) return;
-    const target = cfg.fileVolume === undefined ? 0.3 : cfg.fileVolume;
+    const base = cfg.fileVolume === undefined ? 0.3 : cfg.fileVolume;
+    const target = Math.min(1, base * (volume === undefined ? 1 : volume));
     const fadeTo = (el, to, ms, done) => {
       const from = el.volume, t0 = Date.now();
       const timer = setInterval(() => {

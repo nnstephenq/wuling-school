@@ -9,6 +9,7 @@
  *   night       true：把图调暗，加上跟着鼠标走的手电筒光
  *   noMap       true：这个场景不能打开地图（离不开）
  *   sound       背景声文件（放在 assets/sounds/），例如 "amb_hall_day.webm"
+ *   soundVolume 这个场景背景声的音量倍数，例如 0.5 是一半、1.5 是大一半（不写就是 1）
  *   firstEnter  第一次进来时发生的事
  *   overlays    叠在图上的图片：{ image, rect, style }
  *   props       用程序画的临时物件（图上没画出来的东西）：{ type, rect }
@@ -244,6 +245,7 @@ window.GAME_SCENES = {
   // ============ 第一章 ============
   village: {
     name: "村口与小卖部",
+    sound: "amb_village.webm",    // 虫鸣鸟叫
     bg: "scenes/village_entrance.jpg",
     ambience: "wind",
     fog: 0.6,
@@ -333,6 +335,8 @@ window.GAME_SCENES = {
 
   home: {
     name: "老房子",
+    sound: "amb_home.webm",       // 风吹过屋子
+    soundVolume: 0.5,             // 风声不要太大
     bg: "scenes/old_home.jpg",
     ambience: "room",
     dust: true,
@@ -907,6 +911,7 @@ window.GAME_SCENES = {
 
   basement: {
     name: "地下储藏室",
+    sound: "amb_basement.webm",   // 洞穴里的滴水声
     bg: "scenes/basement.jpg",
     night: true,
     noMap: true,

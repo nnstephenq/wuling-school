@@ -107,3 +107,6 @@ wuling-school/
 | 图片 | 豆包 AI 生成（临时版，之后换 Gemini 版） | 按豆包的使用条款 |
 | 音效 | 程序合成（Web Audio） | 原创 |
 | 祠堂的唢呐（`assets/sounds/amb_hall_day.webm`） | [Pixabay：Funeral music (close)](https://pixabay.com/sound-effects/musical-funeral-music-close-23823/)，原作者 martian（Freesound），截取 0:00–0:41 并加了远处效果 | Pixabay Content License |
+| 小黑屋的滴水声（`amb_basement.webm`） | [Pixabay：Cave Water Dripping](https://pixabay.com/sound-effects/film-special-effects-cave-water-dripping-625149/)，作者 ZenoSounds，整段 18 秒 | Pixabay Content License |
+| 村口的虫鸣鸟叫（`amb_village.webm`） | [Pixabay：Birds, Insects Burmese–voices in Background](https://pixabay.com/sound-effects/nature-birds-insects-burmesevoices-in-background-33597/)，freesound_community，整段 59 秒 | Pixabay Content License |
+| 老房子的风声（`amb_home.webm`） | [Pixabay：House Terrace Wind Ambience](https://pixabay.com/sound-effects/city-house-terrace-wind-ambience-soundque-field-recording-445579/)，作者 Soundque，整段 38 秒 | Pixabay Content License |
