@@ -28,19 +28,23 @@ window.GAME_CONFIG = {
   //     "ma_stinger"   马国栋突然出现时的惊吓音效
   //     "kid_stinger"  相框倒影里出现小孩时的惊吓音效
   //     "footsteps"    手电筒熄灭后越来越近的脚步声
-  //     "bell" 铜钟  "creak" 木头吱呀  "metal_bang" 铁皮被风吹动（这三个用真实录音）
+  //     "bell" 铜钟  "creak" 木头吱呀  "metal_bang" 铁皮被风吹动
+  //     "dog_far" 远处的狗叫  "steps_above" 头顶的脚步声  "knock" 墙里的敲击（这六个用真实录音）
   //     "heartbeat" 心跳  "slam" 盖板关上  "whoosh" 风吹灭蜡烛
   //     "static" 电话里的沙沙声  "knock" 敲击  "click" 手电筒开关
   //     "footsteps_far" 跟着你的脚步声  "drip" 滴水
   sound: {
     ambience: false,
     noises: true,
-    effects: ["ma_stinger", "bell", "creak", "metal_bang"],
+    effects: ["ma_stinger", "bell", "creak", "metal_bang", "dog_far", "steps_above", "knock"],
     // 用真实录音播放的音效（assets/sounds/ 里的文件）；没写在这里的就用程序合成
     effectFiles: {
       bell: "sfx_bell_toll.webm",
       creak: "sfx_creak.webm",
-      metal_bang: "sfx_metal_bang.webm"
+      metal_bang: "sfx_metal_bang.webm",
+      dog_far: "sfx_dog_far.webm",
+      steps_above: "sfx_steps_above.webm",
+      knock: "sfx_knock.webm"
     },
     effectVolume: 0.5,   // 音效音量，0 到 1
     // 真实录音的背景声（assets/sounds/ 里的文件，在 scenes.js 的场景里写 sound: "文件名"）

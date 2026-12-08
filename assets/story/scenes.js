@@ -108,7 +108,7 @@ window.GAME_SCRIPTS = {
     "我握着木刻小鸟，在弟弟身边坐了很久。",
     "……手电筒又闪了一下。",
     // 惊吓 3：手电筒熄灭，头顶有脚步声；灯亮时，马国栋的脸正从洞口往下看
-    { jumpscare: { image: "characters/ma_dark.png", flag: "ma_hole" } },
+    { jumpscare: { image: "characters/ma_dark.png", flag: "ma_hole", sound: "steps_above" } },
     { ma_dark: "……你不该下去的。" },
     { me: "马国栋？！" },
     { ma_dark: "二十年都过去了。就当这下面，什么都没有。" },
@@ -340,7 +340,7 @@ window.GAME_SCENES = {
     bg: "scenes/old_home.jpg",
     ambience: "room",
     dust: true,
-    noises: ["creak", "creak", "knock"],
+    noises: ["creak"],
     firstEnter: ["门一推就开了。二十年，屋里的一切都停在我们离开的那天。"],
     hotspots: [
       { id: "box", label: "旧木柜里的纸箱", rect: [3, 58, 15, 18], cases: [
@@ -515,7 +515,7 @@ window.GAME_SCENES = {
     bg: "scenes/classroom.jpg",
     ambience: "room",
     dust: true,
-    noises: ["creak", "knock"],
+    noises: ["creak"],
     props: [
       { type: "paper", rect: [16.5, 31, 6, 12] },
       { type: "lock", rect: [51.6, 67.5, 1.4, 2.4] },
@@ -745,7 +745,7 @@ window.GAME_SCENES = {
     night: true,
     ambience: "night",
     fog: 0.4,
-    noises: ["metal_bang", "footsteps_far"],
+    noises: ["metal_bang", "dog_far"],
     firstEnter: ["夜里的学校，比白天更安静。手电筒的光只照得到眼前一小片。"],
     props: [
       // 远处有人拿着手电筒看着你（其实是马国栋在跟踪）
@@ -791,7 +791,7 @@ window.GAME_SCENES = {
     sound: "amb_night.webm",
     bg: "scenes/ancestral_hall_night.jpg",
     ambience: "hall",
-    noises: ["creak", "knock"],
+    noises: ["creak", "dog_far"],
     firstEnter: ["夜深了。守灵的人大多回去了，只剩几位老人靠在凳子上打瞌睡。"],
     overlays: [{ image: "characters/zhou_portrait.png", rect: [50.3, 39.6, 8.5, 22], style: "portrait" }],
     props: [{ type: "dim", rect: [0, 0, 100, 100], if: "hall_dark" }],
@@ -845,7 +845,7 @@ window.GAME_SCENES = {
     night: true,
     ambience: "night",
     dust: true,
-    noises: ["creak", "drip", "footsteps_far"],
+    noises: ["creak", "dog_far"],
     props: [
       { type: "keybox", rect: [17, 27, 20, 24] },
       { type: "bricks", rect: [46, 80, 20, 12] }
@@ -925,7 +925,7 @@ window.GAME_SCENES = {
     noMap: true,
     ambience: "drip",
     dust: true,
-    noises: ["drip", "knock", "creak"],
+    noises: ["creak"],
     // 被关住的时候，右上角显示手机电量，每做一件事就少一点
     battery: "trapped !rescued",
     batteryStart: 31,
